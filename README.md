@@ -41,6 +41,10 @@ Progress log: [Learning journal](docs/progress.md).
 
 A project is complete when its agreed MVP works, tests pass, documentation is reproducible and limitations are explicit. Advanced features are optional and should not block an MVP.
 
+## Incremental study handbooks
+
+Each project includes a growing study handbook maintained alongside its milestones. See the [learning handbook conventions](docs/learning-handbook.md).
+
 ## Learning resources
 
 - [Linux manual pages](https://man7.org/linux/man-pages/)

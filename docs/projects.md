@@ -1,6 +1,6 @@
 # Project specifications
 
-These are provisional learning specifications. Estimated hours refer to focused practice, not deadlines. Each MVP is independently reviewable; optional extensions can follow after the acceptance criteria are met.
+These are provisional learning specifications. Estimated hours refer to focused practice, not deadlines. Each MVP is independently reviewable; optional extensions can follow after the acceptance criteria are met. Project identifiers are stable, not a mandatory execution order. See the README for the parallel learning tracks and suggested dependencies.
 
 ## 01. Hexdump
 
@@ -147,10 +147,11 @@ These are provisional learning specifications. Estimated hours refer to focused 
 
 ## 14. ML Intrusion Detection
 
+- **Track:** AI for Cybersecurity
 - **Languages and tools:** Python, pandas, scikit-learn
 - **Difficulty:** 5/5
 - **Estimated effort:** 40–70 h
-- **Prerequisites:** Statistics, classification, feature engineering, network traffic
+- **Prerequisites:** Projects 07 and 16 or equivalent knowledge; statistics, classification, feature engineering, network traffic; project 19 is useful preparation
 - **MVP:** Use a public licensed dataset; establish baselines, preprocess data, train supervised and anomaly detection models; compare precision, recall, F1 and ROC-AUC.
 - **Acceptance criteria:** Keep training/test data separate, avoid leakage, document class imbalance and false positives, reproduce metrics using fixed seeds.
 - **Optional extensions:** Temporal validation, drift and additional models.
@@ -158,11 +159,84 @@ These are provisional learning specifications. Estimated hours refer to focused 
 
 ## 15. LLM Security Laboratory
 
+- **Track:** Security of AI
 - **Languages and tools:** Python
 - **Difficulty:** 5/5
 - **Estimated effort:** 40–60 h
-- **Prerequisites:** LLM applications, RAG, access control, evaluation
+- **Prerequisites:** Python, projects 13 and 17 or equivalent knowledge; LLM applications, embeddings, RAG, access control, evaluation; project 21 is complementary
 - **MVP:** Create a local test application with synthetic data; evaluate prompt injection, retrieval boundaries, tool isolation and output validation; compare mitigations.
 - **Acceptance criteria:** Use a reproducible synthetic benchmark with benign and adversarial inputs; measure security and utility; verify no real secrets or external side effects.
 - **Optional extensions:** Expanded benchmark, cost/latency analysis and additional defensive designs.
+- **Status:** Planned
+
+## 16. Machine Learning from Scratch
+
+- **Track:** AI Engineering
+- **Languages and tools:** Python, NumPy; pytest; scikit-learn for reference comparisons only
+- **Difficulty:** 2/5
+- **Estimated effort:** 25–40 h
+- **Prerequisites:** Python fundamentals, vectors and matrices, elementary probability, derivatives
+- **MVP:** Implement linear regression, logistic regression and k-nearest neighbors; implement gradient descent, feature scaling and basic evaluation metrics; train and evaluate on small public or synthetic datasets.
+- **Acceptance criteria:** Test against hand-calculated examples and reference implementations; verify gradient calculations and convergence; fit preprocessing only on training data; report reproducible held-out results.
+- **Optional extensions:** Regularization, cross-validation, numerical stability, decision trees.
+- **Status:** Planned
+
+## 17. Neural Network from Scratch
+
+- **Track:** AI Engineering
+- **Languages and tools:** Python, NumPy; pytest; PyTorch for reference comparisons
+- **Difficulty:** 3/5
+- **Estimated effort:** 30–50 h
+- **Prerequisites:** Project 16 or equivalent knowledge; matrix multiplication, chain rule, partial derivatives
+- **MVP:** Implement a small multilayer perceptron with forward propagation, nonlinear activations, loss, backpropagation and gradient-based training without a deep learning framework; evaluate on a small classification dataset.
+- **Acceptance criteria:** Compare analytical gradients with finite differences; test tensor shapes and loss behavior; reproduce training and held-out evaluation; compare with a simple reference baseline.
+- **Optional extensions:** Mini-batches, regularization, optimizer comparison, equivalent PyTorch model.
+- **Status:** Planned
+
+## 18. Phishing URL Classifier
+
+- **Track:** AI for Cybersecurity
+- **Languages and tools:** Python, pandas, scikit-learn
+- **Difficulty:** 3/5
+- **Estimated effort:** 20–35 h
+- **Prerequisites:** Project 16 or equivalent knowledge; URLs, HTTP and DNS fundamentals; classification metrics
+- **MVP:** Extract lexical features from inert URL strings in licensed public or synthetic datasets; train a simple classifier and compare with a non-ML baseline. Analyze URLs offline without visiting them.
+- **Acceptance criteria:** Deduplicate and separate related domains across splits where feasible; fit preprocessing on training data; report precision, recall, F1, confusion matrix and false-positive examples; document dataset bias and limitations.
+- **Optional extensions:** Temporal holdout, threshold calibration, interpretable feature analysis.
+- **Status:** Planned
+
+## 19. Security Log Anomaly Detector
+
+- **Track:** AI for Cybersecurity
+- **Languages and tools:** Python, pandas, scikit-learn
+- **Difficulty:** 3/5
+- **Estimated effort:** 25–40 h
+- **Prerequisites:** Projects 03 and 16 or equivalent knowledge; Linux authentication logs, statistics, time windows
+- **MVP:** Parse synthetic or authorized sanitized Linux log records; aggregate event counts into time windows; compare a simple statistical threshold with an unsupervised anomaly detector such as Isolation Forest.
+- **Acceptance criteria:** Inject labeled synthetic anomalies for evaluation; use a time-ordered split; report detection rate, false alerts and limitations; handle malformed records without exposing sensitive data.
+- **Optional extensions:** Structured journal exports, drift monitoring, alert explanations and configurable thresholds.
+- **Status:** Planned
+
+## 20. Malware Static Classification
+
+- **Track:** AI for Cybersecurity
+- **Languages and tools:** Python, pandas, scikit-learn; C for optional benign feature extraction
+- **Difficulty:** 4/5
+- **Estimated effort:** 30–50 h
+- **Prerequisites:** Projects 01, 09 and 16 or equivalent knowledge; executable formats, static features, classifier evaluation
+- **MVP:** Train and evaluate classifiers on licensed public pre-extracted executable features; inspect harmless self-authored binaries to understand feature semantics. No acquisition or execution of live malware is required.
+- **Acceptance criteria:** Document executable format and feature provenance; remove duplicates; avoid train/test leakage and use family- or time-aware splits where metadata permits; compare a simple baseline with a trained model; report class imbalance and false positives.
+- **Optional extensions:** Feature importance, format-specific benign feature extraction, dataset shift analysis.
+- **Status:** Planned
+
+## 21. Adversarial Machine Learning Lab
+
+- **Track:** Security of AI
+- **Languages and tools:** Python, NumPy, PyTorch
+- **Difficulty:** 5/5
+- **Estimated effort:** 35–55 h
+- **Prerequisites:** Projects 16 and 17 or equivalent knowledge; gradients, optimization, generalization, threat modeling
+- **MVP:** Train a small classifier on synthetic or licensed educational data; study controlled input perturbations and training-data corruption on the learner's own model; compare robustness and clean-data performance before and after defensive changes.
+- **Acceptance criteria:** Define the threat model and perturbation constraints; use reproducible seeds and held-out data; report clean and perturbed accuracy, limitations and defense trade-offs; keep experiments local and isolated from real systems.
+- **Optional extensions:** Robustness benchmarks, sensitivity analysis, comparison of defensive training methods.
 - **Status:** Planned
